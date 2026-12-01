@@ -55,7 +55,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &5071542213701493291
 Transform:
   m_ObjectHideFlags: 0
@@ -66,8 +66,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 1, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.4, y: 1.4, z: 1.4}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1471776161065379947}
   - {fileID: 6386768729465198620}
@@ -486,8 +486,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimationHandler
   animator: {fileID: 950267990265409972}
-  smoothing: 0.03
-  runningSmoothing: 0.03
+  smoothing: 0.02
+  runningSmoothing: 0.04
+  walkSpeed: 0.8
+  runSpeed: 1
 --- !u!95 &950267990265409972
 Animator:
   serializedVersion: 7

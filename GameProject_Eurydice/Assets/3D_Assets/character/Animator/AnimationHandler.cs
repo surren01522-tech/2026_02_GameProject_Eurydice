@@ -13,6 +13,9 @@ public class AnimationHandler : MonoBehaviour
     [SerializeField]
     private float runningSmoothing = 0.03f; // Smoothing factor for running transitions
 
+    [SerializeField] private float walkSpeed = 0.5f;
+    [SerializeField] private float runSpeed = 1f;
+
     // Target values for x and y parameters
     private float targetX = 0f;
     private float targetY = 0f;
@@ -42,20 +45,20 @@ public class AnimationHandler : MonoBehaviour
         // WASD input handling
         if (keyboard.wKey.isPressed)
         {
-            targetY = isRunning ? 1f : 0.5f; // Forward walk or run
+            targetY = isRunning ? runSpeed : walkSpeed; // Forward walk or run
         }
         else if (keyboard.sKey.isPressed)
         {
-            targetY = isRunning ? -1f : -0.5f; // Backward walk or run
+            targetY = isRunning ? -runSpeed : -walkSpeed; // Backward walk or run
         }
 
         if (keyboard.aKey.isPressed)
         {
-            targetX = isRunning ? -1f : -0.5f; // Strafe left walk or run
+            targetX = isRunning ? -runSpeed : -walkSpeed; // Strafe left walk or run
         }
         else if (keyboard.dKey.isPressed)
         {
-            targetX = isRunning ? 1f : 0.5f; // Strafe right walk or run
+            targetX = isRunning ? runSpeed : walkSpeed; // Strafe right walk or run
         }
 
         // Smoothly interpolate current values towards target values
