@@ -15,7 +15,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2535306745693684034
 Transform:
   m_ObjectHideFlags: 0
@@ -111,7 +111,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd8ccfbc3b6d6440b7e4907f67fb2a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  animator: {fileID: 0}
+  animationHandler: {fileID: 1011136401027509335}
   cameraTransform: {fileID: 0}
   cameraModeController: {fileID: 4536908707786260723}
   controlMode: 1
@@ -178,7 +178,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25e3ae79f43e1bd409122fb51ab9c634, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
-  range: 2.5
+  range: 7
   layer:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -486,10 +486,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimationHandler
   animator: {fileID: 950267990265409972}
-  smoothing: 0.02
-  runningSmoothing: 0.04
-  walkSpeed: 0.8
-  runSpeed: 1
+  smoothSpeed: 10
 --- !u!95 &950267990265409972
 Animator:
   serializedVersion: 7

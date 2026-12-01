@@ -17,7 +17,7 @@ public enum ControlMode
 
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] private Animator animator;
+    [SerializeField] private AnimationHandler animationHandler;
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private CameraModeController cameraModeController;
 
@@ -107,6 +107,7 @@ public class PlayerController : MonoBehaviour
         cameraBasisOffset = Quaternion.identity;
         verticalVelocity = 0f;
         moveVelocity = Vector3.zero;
+        animationHandler?.Stop();
         Warp(targetPosition, targetRotation);
 
         float camYaw = targetCameraRotation.eulerAngles.y;
@@ -124,6 +125,9 @@ public class PlayerController : MonoBehaviour
         inputActions = new InputSystem_Actions();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        if (animationHandler == null)
+            animationHandler = GetComponentInChildren<AnimationHandler>();
 
         if (cameraModeController == null)
             cameraModeController = GetComponent<CameraModeController>();
@@ -297,7 +301,10 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
         if (!SceneStreamer.IsReady || SceneLoader.IsLoading || ScreenFader.IsFading || GameStateManager.IsMainMenuActive)
+        {
+            animationHandler?.Stop();
             return;
+        }
 
         if (inputActions != null && inputActions.Player.ToggleView.WasPressedThisFrame())
             SetControlMode(controlMode == ControlMode.FreeLook ? ControlMode.Strafe : ControlMode.FreeLook);
@@ -312,6 +319,7 @@ public class PlayerController : MonoBehaviour
         {
             moveVelocity = Vector3.zero;
             verticalVelocity = 0f;
+            animationHandler?.Stop();
             return;
         }
 
@@ -328,8 +336,29 @@ public class PlayerController : MonoBehaviour
         }
 
         ApplyMovementAndGravity(dt);
+        UpdateAnimation(dt);
         HandlePlayerAudio(dt);
         TrackSafeGroundOrRescue();
+    }
+
+    private void UpdateAnimation(float dt)
+    {
+        if (animationHandler == null) return;
+
+        Vector3 localVel = transform.InverseTransformDirection(moveVelocity);
+        Vector2 planar = new Vector2(localVel.x, localVel.z);
+        float speed = planar.magnitude;
+
+        Vector2 target = Vector2.zero;
+        if (speed > 0.01f)
+        {
+            float blend = speed <= walkSpeed
+                ? (walkSpeed > 0f ? (speed / walkSpeed) * 0.5f : 0f)
+                : Mathf.Lerp(0.5f, 1f, Mathf.InverseLerp(walkSpeed, runSpeed, speed));
+            target = (planar / speed) * blend;
+        }
+
+        animationHandler.UpdateMovement(target, dt);
     }
 
     private void HandleMovement(float dt)
@@ -635,8 +664,8 @@ public class PlayerController : MonoBehaviour
     {
         currentState = newState;
 
-        if (currentState != PlayerState.Normal && animator != null)
-            animator.SetFloat("speed", 0);
+        if (currentState != PlayerState.Normal)
+            animationHandler?.Stop();
 
         Debug.Log("현재 상태 : " + currentState);
     }

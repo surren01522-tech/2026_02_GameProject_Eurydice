@@ -363,12 +363,12 @@ MonoBehaviour:
     rotation: 0
     windRotation: 0
     layers:
-    - offset: {x: -0.961154, y: -0.67008376}
+    - offset: {x: -0.961154, y: -0.6805809}
       scale: 1
       intensity: 0.1
       wind: {x: 17.975882, y: 8.767423}
       rotation: 64
-    - offset: {x: -0.40515426, y: -0.78036416}
+    - offset: {x: -0.40515426, y: -0.79925907}
       scale: 2
       intensity: 0.075
       wind: {x: 16.68931, y: 6.7429194}
@@ -496,12 +496,12 @@ MonoBehaviour:
   rotation: 0
   windRotation: 0
   layers:
-  - offset: {x: -0.712409, y: -0.7775581}
+  - offset: {x: -0.7137719, y: -0.7801473}
     scale: 0.7
     intensity: 0.6
     wind: {x: 7.451944, y: 14.158691}
     rotation: 0
-  - offset: {x: -0.3171867, y: -0.82289445}
+  - offset: {x: -0.3202792, y: -0.8234098}
     scale: 1
     intensity: 0.4
     wind: {x: 11.836726, y: 1.9727893}
@@ -642,12 +642,12 @@ MonoBehaviour:
   rotation: 0
   windRotation: 0
   layers:
-  - offset: {x: -0.42009327, y: -0.011885103}
+  - offset: {x: -0.4210468, y: -0.013861777}
     scale: 0.7
     intensity: 0.6
     wind: {x: 10.426869, y: 21.616669}
     rotation: 0
-  - offset: {x: -0.861556, y: -0.30326706}
+  - offset: {x: -0.8641363, y: -0.3036767}
     scale: 1
     intensity: 0.4
     wind: {x: 19.75271, y: 3.13535}
@@ -2902,12 +2902,12 @@ MonoBehaviour:
     rotation: 0
     windRotation: 0
     layers:
-    - offset: {x: -0.22940108, y: -0.5661239}
+    - offset: {x: -0.27398866, y: -0.6438142}
       scale: 2
       intensity: 0.1
       wind: {x: 7.9642105, y: 13.877007}
       rotation: 0
-    - offset: {x: -0.79438967, y: -0.9380728}
+    - offset: {x: -0.9022005, y: -0.018262807}
       scale: 4
       intensity: 0.075
       wind: {x: 9.628571, y: 7.16175}
@@ -3364,6 +3364,10 @@ PrefabInstance:
     - target: {fileID: 3363152563566789463, guid: 83654577a3743bc40991501ea0a3f5c8, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 3363152563566789463, guid: 83654577a3743bc40991501ea0a3f5c8, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5071542213701493291, guid: 83654577a3743bc40991501ea0a3f5c8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3864,12 +3868,12 @@ MonoBehaviour:
     rotation: 0
     windRotation: 0
     layers:
-    - offset: {x: 0.5707105, y: -0.32356894}
+    - offset: {x: 0.57080674, y: -0.36089212}
       scale: 2
       intensity: 0.1
       wind: {x: 4.977632, y: 8.67313}
       rotation: 30
-    - offset: {x: -0.3903907, y: -0.28678176}
+    - offset: {x: -0.39071724, y: -0.3390334}
       scale: 4
       intensity: 0.075
       wind: {x: 5.616666, y: 4.177687}
@@ -4431,7 +4435,7 @@ MonoBehaviour:
   version: 2
   globalVolume: 0
   mode: 1
-  size: {x: 972.0127, y: 296.35873, z: 1079.0048}
+  size: {x: 972.0132, y: 296.35873, z: 1079.0048}
   overrideRendererFilters: 0
   minRendererVolumeSize: 0.1
   objectLayerMask:
@@ -4469,7 +4473,7 @@ Transform:
   m_GameObject: {fileID: 1297280152}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2376.8574, y: 49.515633, z: 280.65814}
+  m_LocalPosition: {x: -2376.8572, y: 49.515633, z: 280.65814}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4763,12 +4767,12 @@ MonoBehaviour:
   rotation: 0
   windRotation: 0
   layers:
-  - offset: {x: 0.1, y: -0.9456558}
+  - offset: {x: 0.1, y: -0.9472302}
     scale: 1
     intensity: 0.6
     wind: {x: 23.959064, y: 18.054451}
     rotation: 53
-  - offset: {x: 0.22, y: -0.866141}
+  - offset: {x: 0.22, y: -0.86897534}
     scale: 2
     intensity: 0.4
     wind: {x: 26.079996, y: 6.988115}
@@ -5598,12 +5602,12 @@ MonoBehaviour:
     rotation: 0
     windRotation: 0
     layers:
-    - offset: {x: -0.7277865, y: 0.65053976}
+    - offset: {x: -0.7697746, y: 0.6508005}
       scale: 1
       intensity: 0.1
       wind: {x: 10.672279, y: 10.540516}
       rotation: 315
-    - offset: {x: -0.545576, y: 0.3187535}
+    - offset: {x: -0.59291947, y: 0.36641893}
       scale: 2
       intensity: 0.075
       wind: {x: 10.979013, y: 4.8436823}
@@ -6848,7 +6852,7 @@ Material:
     - _NoiseScale: 4
     - _NoiseStrength: 0.14
     - _OpenProgress: 1
-    - _PolyCount: 4
+    - _PolyCount: 7
     - _RimWidth: 0.07
     - _RippleSpeed: 2
     - _RippleStrength: 0.004
@@ -6858,24 +6862,24 @@ Material:
     m_Colors:
     - _FallbackColor: {r: 0.11999995, g: 0.23999995, b: 0.37999994, a: 1}
     - _InnerGlowColor: {r: 0.15, g: 0.55, b: 1.2, a: 1}
-    - _PolyMetrics: {r: 0.24915135, g: 0.5659852, b: 1.5149112, a: 0}
-    - _PolyPair0: {r: -1.3247377, g: -1.8919373, b: 1.734415, a: -2.009678}
-    - _PolyPair1: {r: 1.7932544, g: 3.0847015, b: -1.2063265, a: 3.0808544}
+    - _PolyMetrics: {r: -0.04285717, g: 1.5785714, b: 1.8928572, a: 0}
+    - _PolyPair0: {r: -1.95, g: 1.9, b: -1.95, a: -1.9}
+    - _PolyPair1: {r: 1.85, g: -1.85, b: 1.85, a: 1.9}
     - _PolyPair10: {r: 0, g: 0, b: 0, a: 0}
     - _PolyPair11: {r: 0, g: 0, b: 0, a: 0}
     - _PolyPair12: {r: 0, g: 0, b: 0, a: 0}
     - _PolyPair13: {r: 0, g: 0, b: 0, a: 0}
     - _PolyPair14: {r: 0, g: 0, b: 0, a: 0}
     - _PolyPair15: {r: 0, g: 0, b: 0, a: 0}
-    - _PolyPair2: {r: 0, g: 0, b: 0, a: 0}
-    - _PolyPair3: {r: 0, g: 0, b: 0, a: 0}
+    - _PolyPair2: {r: 1.85, g: 3.5, b: 0, a: 4}
+    - _PolyPair3: {r: -1.95, g: 3.5, b: 0, a: 0}
     - _PolyPair4: {r: 0, g: 0, b: 0, a: 0}
     - _PolyPair5: {r: 0, g: 0, b: 0, a: 0}
     - _PolyPair6: {r: 0, g: 0, b: 0, a: 0}
     - _PolyPair7: {r: 0, g: 0, b: 0, a: 0}
     - _PolyPair8: {r: 0, g: 0, b: 0, a: 0}
     - _PolyPair9: {r: 0, g: 0, b: 0, a: 0}
-    - _PolySpace: {r: 0.23425835, g: 0.5375118, b: 3.1579921, a: 5.1343794}
+    - _PolySpace: {r: -0.050000012, g: 1.05, b: 3.8400002, a: 5.94}
     - _RimColor: {r: 0.35, g: 1.7, b: 2.4, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

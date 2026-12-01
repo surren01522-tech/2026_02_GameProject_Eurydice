@@ -1,75 +1,41 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class AnimationHandler : MonoBehaviour
-{   
-    [Header("The Character Animator")]
-    [SerializeField]
-    private Animator animator; // Reference to the Animator component
+{
+    private static readonly int HashX = Animator.StringToHash("x");
+    private static readonly int HashY = Animator.StringToHash("y");
 
-    [Header("Setup")]
-    [SerializeField]
-    private float smoothing = 0.03f; // Smoothing factor for transitions
-    [SerializeField]
-    private float runningSmoothing = 0.03f; // Smoothing factor for running transitions
+    [SerializeField] private Animator animator;
+    [SerializeField, Min(0.1f)] private float smoothSpeed = 10f;
 
-    [SerializeField] private float walkSpeed = 0.5f;
-    [SerializeField] private float runSpeed = 1f;
+    private Vector2 current;
 
-    // Target values for x and y parameters
-    private float targetX = 0f;
-    private float targetY = 0f;
-
-    // Current values for x and y parameters
-    private float currentX = 0f;
-    private float currentY = 0f;
-
-    // Track if the shift key was held before movement
-    private bool shiftHeldBeforeMovement = false;
-
-    void Update()
+    private void Awake()
     {
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard == null) return;
+        if (animator == null)
+            animator = GetComponent<Animator>();
+    }
 
-        // Check if Shift is pressed
-        bool isRunning = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
+    public void UpdateMovement(Vector2 target, float dt)
+    {
+        if (animator == null) return;
 
-        // Determine which smoothing factor to use
-        float currentSmoothing = isRunning ? runningSmoothing : smoothing;
+        float t = 1f - Mathf.Exp(-smoothSpeed * dt);
+        current = Vector2.Lerp(current, target, t);
 
-        // Reset target values
-        targetX = 0f;
-        targetY = 0f;
+        if (current.sqrMagnitude < 0.0001f && target.sqrMagnitude < 0.0001f)
+            current = Vector2.zero;
 
-        // WASD input handling
-        if (keyboard.wKey.isPressed)
-        {
-            targetY = isRunning ? runSpeed : walkSpeed; // Forward walk or run
-        }
-        else if (keyboard.sKey.isPressed)
-        {
-            targetY = isRunning ? -runSpeed : -walkSpeed; // Backward walk or run
-        }
+        animator.SetFloat(HashX, current.x);
+        animator.SetFloat(HashY, current.y);
+    }
 
-        if (keyboard.aKey.isPressed)
-        {
-            targetX = isRunning ? -runSpeed : -walkSpeed; // Strafe left walk or run
-        }
-        else if (keyboard.dKey.isPressed)
-        {
-            targetX = isRunning ? runSpeed : walkSpeed; // Strafe right walk or run
-        }
+    public void Stop()
+    {
+        current = Vector2.zero;
+        if (animator == null) return;
 
-        // Smoothly interpolate current values towards target values
-        currentX = Mathf.Lerp(currentX, targetX, currentSmoothing);
-        currentY = Mathf.Lerp(currentY, targetY, currentSmoothing);
-
-        // Apply the smoothed x and y parameters to the Animator
-        animator.SetFloat("x", currentX);
-        animator.SetFloat("y", currentY);
-
-        // Update shiftHeldBeforeMovement
-        shiftHeldBeforeMovement = isRunning && keyboard.wKey.isPressed;
+        animator.SetFloat(HashX, 0f);
+        animator.SetFloat(HashY, 0f);
     }
 }
