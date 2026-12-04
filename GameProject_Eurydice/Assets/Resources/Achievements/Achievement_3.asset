@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Achievement_3
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
   id: 3
-  title: Pick up items!
-  description: Pick up 3 items
+  title: "\uCCAB \uC544\uC774\uD15C"
+  description: "\uC544\uC774\uD15C \uD558\uB098\uB97C \uC218\uC9D1\uD558\uC138\uC694"
   icon: {fileID: 0}
   achievementType: 5
   targetId: 
-  targetValue: 3
+  targetValue: 1
   isHidden: 0

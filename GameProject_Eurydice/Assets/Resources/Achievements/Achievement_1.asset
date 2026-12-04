@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Achievement_1
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
   id: 1
-  title: play time 1m
-  description: play time 1m
+  title: "1\uBD84"
+  description: "\uAC8C\uC784\uC744 1\uBD84 \uD50C\uB808\uC774 \uD558\uC138\uC694"
   icon: {fileID: 0}
   achievementType: 0
   targetId: 

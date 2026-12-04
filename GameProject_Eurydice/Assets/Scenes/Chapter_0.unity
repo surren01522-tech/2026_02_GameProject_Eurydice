@@ -17428,7 +17428,7 @@ MonoBehaviour:
   autoPlaceFromInventory: 1
   allowRetrieve: 0
   missingItemPromptFormat: "\uB79C\uD134 \uC8FC\uBCC0\uC5D0 \uD544\uC694\uD55C \uC544\uC774\uD15C\uC774
-    \uC788\uC744\uAC70\uAC19\uB2E4.."
+    \uC788\uC744\uAC70\uAC19\uB2E4."
   promptFormat: Place {name}
   retrievePromptFormat: Take {name}
   displayMode: 0

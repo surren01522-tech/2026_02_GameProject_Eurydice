@@ -20,7 +20,7 @@ MonoBehaviour:
   worldSize: {x: 969.0127, y: 1076.0048}
   bakeCameraY: 150
   bakeDepth: 200
-  revealRadius: 40
+  revealRadius: 60
   innerRevealPercent: 0.6
   fogPixelsPerMeter: 1.5
   minFogResolution: 32

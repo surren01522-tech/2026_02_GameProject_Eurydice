@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Achievement_6
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
   id: 6
-  title: Complete Sockets
-  description: Complete 3 Sockets
+  title: "\uCCAB \uC0AC\uC6A9"
+  description: "\uC544\uC774\uD15C\uC744 \uCC98\uC74C \uC0AC\uC6A9\uD588\uB2E4"
   icon: {fileID: 0}
   achievementType: 7
   targetId: 
-  targetValue: 3
+  targetValue: 1
   isHidden: 0

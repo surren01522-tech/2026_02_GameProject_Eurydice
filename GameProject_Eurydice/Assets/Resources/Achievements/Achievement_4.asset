@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Achievement_4
   m_EditorClassIdentifier: Assembly-CSharp::AchievementData
   id: 4
-  title: First Puzzle
-  description: Clear Any Puzzle
+  title: "\uCCAB \uD37C\uC990"
+  description: "\uD37C\uC990\uC744 \uCC98\uC74C \uD074\uB9AC\uC5B4\uD558\uC138\uC694"
   icon: {fileID: 0}
   achievementType: 3
   targetId: 
