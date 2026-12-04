@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using DG.Tweening;
 
@@ -21,6 +22,9 @@ public class SettingSelectorControl : MonoBehaviour
     public event Action<int> onIndexChanged;
 
     private readonly List<string> options = new();
+    private bool ignoreSubmitKey;
+
+    public void SetIgnoreSubmit(bool ignore) => ignoreSubmitKey = ignore;
 
     private void Awake()
     {
@@ -68,9 +72,15 @@ public class SettingSelectorControl : MonoBehaviour
             onIndexChanged?.Invoke(CurrentIndex);
     }
 
+    private bool IsSubmitBlocked()
+    {
+        if (!ignoreSubmitKey || Keyboard.current == null) return false;
+        return Keyboard.current.enterKey.wasPressedThisFrame || Keyboard.current.numpadEnterKey.wasPressedThisFrame;
+    }
+
     public void Prev()
     {
-        if (options.Count == 0) return;
+        if (options.Count == 0 || IsSubmitBlocked()) return;
         int next = CurrentIndex - 1;
         if (next < 0) next = loop ? options.Count - 1 : 0;
         SetIndex(next);
@@ -78,7 +88,7 @@ public class SettingSelectorControl : MonoBehaviour
 
     public void Next()
     {
-        if (options.Count == 0) return;
+        if (options.Count == 0 || IsSubmitBlocked()) return;
         int next = CurrentIndex + 1;
         if (next >= options.Count) next = loop ? 0 : options.Count - 1;
         SetIndex(next);

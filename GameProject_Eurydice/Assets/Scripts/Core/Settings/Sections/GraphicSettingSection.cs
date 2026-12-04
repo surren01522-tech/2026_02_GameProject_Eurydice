@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class GraphicSettingSection : SettingSection
 {
@@ -35,6 +37,8 @@ public class GraphicSettingSection : SettingSection
     [SerializeField] private SettingSelectorControl qualitySelector;
     [SerializeField] private SettingSelectorControl vsyncSelector;
     [SerializeField] private SettingSelectorControl fpsSelector;
+    [SerializeField] private Button applyButton;
+    [SerializeField] private GameObject pendingIndicator;
 
     private static readonly ScreenModeOption[] ScreenModes = new ScreenModeOption[]
     {
@@ -46,19 +50,137 @@ public class GraphicSettingSection : SettingSection
     private static readonly int[] FpsLimits = new int[] { 30, 60, 120, 144, 240, -1 };
 
     private readonly List<ResOption> supportedResolutions = new List<ResOption>();
+    private SettingManager settingManager;
+    private bool isInitialized;
+    private bool hasPendingChanges;
 
     public override void Init(SettingManager manager)
     {
+        settingManager = manager;
         var settings = manager.CurrentSettings;
 
-        InitResolutionSelector(manager, settings);
-        InitScreenModeSelector(manager, settings);
-        InitQualitySelector(manager, settings);
-        InitVSyncSelector(manager, settings);
-        InitFpsSelector(manager, settings);
+        InitResolutionSelector(settings);
+        InitScreenModeSelector(settings);
+        InitQualitySelector(settings);
+        InitVSyncSelector(settings);
+        InitFpsSelector(settings);
+
+        if (applyButton != null)
+        {
+            applyButton.onClick.AddListener(ApplyPending);
+            UIButtonTween.Bind(applyButton);
+        }
+
+        isInitialized = true;
+        SetPending(false);
     }
 
-    private void InitResolutionSelector(SettingManager manager, GameSettingsData settings)
+    private void OnEnable()
+    {
+        if (isInitialized && settingManager != null)
+        {
+            SyncFromSettings(settingManager.CurrentSettings);
+        }
+    }
+
+    private void Update()
+    {
+        if (!hasPendingChanges || Keyboard.current == null) return;
+
+        if (Keyboard.current.enterKey.wasPressedThisFrame || Keyboard.current.numpadEnterKey.wasPressedThisFrame)
+        {
+            ApplyPending();
+        }
+    }
+
+    /// <summary>
+    /// 변경 대기 중인 그래픽 옵션을 일괄 적용합니다.
+    /// </summary>
+    public void ApplyPending()
+    {
+        if (!hasPendingChanges || settingManager == null) return;
+
+        var s = settingManager.CurrentSettings;
+        int width = s.resolutionWidth;
+        int height = s.resolutionHeight;
+        if (resSelector != null && resSelector.CurrentIndex >= 0 && resSelector.CurrentIndex < supportedResolutions.Count)
+        {
+            var res = supportedResolutions[resSelector.CurrentIndex];
+            width = res.width;
+            height = res.height;
+        }
+
+        FullScreenMode mode = s.fullScreenMode;
+        if (screenModeSelector != null && screenModeSelector.CurrentIndex >= 0 && screenModeSelector.CurrentIndex < ScreenModes.Length)
+        {
+            mode = ScreenModes[screenModeSelector.CurrentIndex].mode;
+        }
+
+        int quality = qualitySelector != null ? qualitySelector.CurrentIndex : s.qualityLevel;
+        int vsync = vsyncSelector != null ? vsyncSelector.CurrentIndex : s.vSyncCount;
+
+        int fps = s.targetFrameRate;
+        if (fpsSelector != null && fpsSelector.CurrentIndex >= 0 && fpsSelector.CurrentIndex < FpsLimits.Length)
+        {
+            fps = FpsLimits[fpsSelector.CurrentIndex];
+        }
+
+        settingManager.SetGraphics(width, height, mode, quality, vsync, fps);
+        SetPending(false);
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySubmit();
+        }
+    }
+
+    private void SyncFromSettings(GameSettingsData settings)
+    {
+        if (resSelector != null)
+        {
+            int idx = supportedResolutions.FindIndex(r => r.width == settings.resolutionWidth && r.height == settings.resolutionHeight);
+            resSelector.SetIndex(idx >= 0 ? idx : 0, notify: false);
+        }
+
+        if (screenModeSelector != null)
+        {
+            int idx = Array.FindIndex(ScreenModes, m => m.mode == settings.fullScreenMode);
+            screenModeSelector.SetIndex(idx >= 0 ? idx : 0, notify: false);
+        }
+
+        if (qualitySelector != null)
+        {
+            qualitySelector.SetIndex(Mathf.Clamp(settings.qualityLevel, 0, QualitySettings.names.Length - 1), notify: false);
+        }
+
+        if (vsyncSelector != null)
+        {
+            vsyncSelector.SetIndex(settings.vSyncCount > 0 ? 1 : 0, notify: false);
+        }
+
+        if (fpsSelector != null)
+        {
+            int idx = Array.IndexOf(FpsLimits, settings.targetFrameRate);
+            fpsSelector.SetIndex(idx >= 0 ? idx : 1, notify: false);
+        }
+
+        SetPending(false);
+    }
+
+    private void BindSelector(SettingSelectorControl selector)
+    {
+        selector.SetIgnoreSubmit(true);
+        selector.onIndexChanged += _ => SetPending(true);
+    }
+
+    private void SetPending(bool pending)
+    {
+        hasPendingChanges = pending;
+        if (applyButton != null) applyButton.interactable = pending;
+        if (pendingIndicator != null) pendingIndicator.SetActive(pending);
+    }
+
+    private void InitResolutionSelector(GameSettingsData settings)
     {
         if (resSelector == null) return;
 
@@ -96,17 +218,10 @@ public class GraphicSettingSection : SettingSection
         }
 
         resSelector.Init(resTextList, selectedIndex);
-        resSelector.onIndexChanged += index =>
-        {
-            if (index >= 0 && index < supportedResolutions.Count)
-            {
-                var target = supportedResolutions[index];
-                manager.SetRes(target.width, target.height);
-            }
-        };
+        BindSelector(resSelector);
     }
 
-    private void InitScreenModeSelector(SettingManager manager, GameSettingsData settings)
+    private void InitScreenModeSelector(GameSettingsData settings)
     {
         if (screenModeSelector == null) return;
 
@@ -123,16 +238,10 @@ public class GraphicSettingSection : SettingSection
         }
 
         screenModeSelector.Init(modeNames, selectedIndex);
-        screenModeSelector.onIndexChanged += index =>
-        {
-            if (index >= 0 && index < ScreenModes.Length)
-            {
-                manager.SetFullScreen(ScreenModes[index].mode);
-            }
-        };
+        BindSelector(screenModeSelector);
     }
 
-    private void InitQualitySelector(SettingManager manager, GameSettingsData settings)
+    private void InitQualitySelector(GameSettingsData settings)
     {
         if (qualitySelector == null) return;
 
@@ -140,10 +249,10 @@ public class GraphicSettingSection : SettingSection
         int currentLevel = Mathf.Clamp(settings.qualityLevel, 0, qualityNames.Count - 1);
 
         qualitySelector.Init(qualityNames, currentLevel);
-        qualitySelector.onIndexChanged += manager.SetQuality;
+        BindSelector(qualitySelector);
     }
 
-    private void InitVSyncSelector(SettingManager manager, GameSettingsData settings)
+    private void InitVSyncSelector(GameSettingsData settings)
     {
         if (vsyncSelector == null) return;
 
@@ -151,10 +260,10 @@ public class GraphicSettingSection : SettingSection
         int selectedIndex = settings.vSyncCount > 0 ? 1 : 0;
 
         vsyncSelector.Init(options, selectedIndex);
-        vsyncSelector.onIndexChanged += manager.SetVSync;
+        BindSelector(vsyncSelector);
     }
 
-    private void InitFpsSelector(SettingManager manager, GameSettingsData settings)
+    private void InitFpsSelector(GameSettingsData settings)
     {
         if (fpsSelector == null) return;
 
@@ -173,12 +282,6 @@ public class GraphicSettingSection : SettingSection
         }
 
         fpsSelector.Init(fpsOptions, selectedIndex);
-        fpsSelector.onIndexChanged += index =>
-        {
-            if (index >= 0 && index < FpsLimits.Length)
-            {
-                manager.SetFPS(FpsLimits[index]);
-            }
-        };
+        BindSelector(fpsSelector);
     }
 }

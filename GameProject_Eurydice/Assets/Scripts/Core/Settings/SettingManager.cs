@@ -182,6 +182,18 @@ public class SettingManager : MonoBehaviour
         Save();
     }
 
+    public void SetGraphics(int width, int height, FullScreenMode mode, int qualityLevel, int vSyncCount, int targetFrameRate)
+    {
+        CurrentSettings.resolutionWidth = width;
+        CurrentSettings.resolutionHeight = height;
+        CurrentSettings.fullScreenMode = mode;
+        CurrentSettings.qualityLevel = qualityLevel;
+        CurrentSettings.vSyncCount = vSyncCount;
+        CurrentSettings.targetFrameRate = targetFrameRate;
+        ApplyGraphic();
+        Save();
+    }
+
     public void SetSens(float val)
     {
         CurrentSettings.mouseSensitivity = val;

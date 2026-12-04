@@ -80,7 +80,13 @@ MonoBehaviour:
     m_Height: 1023
   m_FontFeatureTable:
     m_MultipleSubstitutionRecords: []
-    m_LigatureSubstitutionRecords: []
+    m_LigatureSubstitutionRecords:
+    - m_ComponentGlyphIDs: 1a000000b8130000
+      m_LigatureGlyphID: 2365
+    - m_ComponentGlyphIDs: 1a00000059140000
+      m_LigatureGlyphID: 2078
+    - m_ComponentGlyphIDs: 1a00000043180000
+      m_LigatureGlyphID: 2230
     m_GlyphPairAdjustmentRecords: []
     m_MarkToBaseAdjustmentRecords: []
     m_MarkToMarkAdjustmentRecords: []
