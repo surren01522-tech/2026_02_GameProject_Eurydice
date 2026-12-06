@@ -485,6 +485,22 @@ MonoBehaviour:
       m_LigatureGlyphID: 2075
     - m_ComponentGlyphIDs: 1700000043180000
       m_LigatureGlyphID: 2227
+    - m_ComponentGlyphIDs: 2900000031000000
+      m_LigatureGlyphID: 2336
+    - m_ComponentGlyphIDs: 2900000048000000
+      m_LigatureGlyphID: 2082
+    - m_ComponentGlyphIDs: 290000005b000000
+      m_LigatureGlyphID: 2277
+    - m_ComponentGlyphIDs: 1400000011000000b8130000
+      m_LigatureGlyphID: 2386
+    - m_ComponentGlyphIDs: 1400000012000000b8130000
+      m_LigatureGlyphID: 2387
+    - m_ComponentGlyphIDs: 14000000b8130000
+      m_LigatureGlyphID: 2359
+    - m_ComponentGlyphIDs: 1400000059140000
+      m_LigatureGlyphID: 2072
+    - m_ComponentGlyphIDs: 1400000043180000
+      m_LigatureGlyphID: 2224
     m_GlyphPairAdjustmentRecords:
     - m_FirstAdjustmentRecord:
         m_GlyphIndex: 39
