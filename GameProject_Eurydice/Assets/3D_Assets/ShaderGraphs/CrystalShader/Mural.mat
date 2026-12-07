@@ -82,7 +82,7 @@ Material:
     - _AlphaPower: 0
     - _Depth: 5.1
     - _DepthPower: 1
-    - _EmissonPower: 4.3
+    - _EmissonPower: 2.92
     - _Float: 0.01
     - _FresnelDepth: 1.5
     - _FresnelPower: 2.06
