@@ -87,7 +87,7 @@ Material:
     - _FresnelDepth: 1.5
     - _FresnelPower: 2.06
     - _GalaxySpeed: 0.05
-    - _NoiseScale: 100
+    - _NoiseScale: 45
     - _NomalPower: 0.19
     - _OnOff: 1
     - _QueueControl: 0
