@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 983901f8ab3d8a84fbf2c1051f083da9
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 4300000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 313571
+  packageName: Mesh To Terrain Converter Tool
+  packageVersion: 1.0
+  assetPath: Assets/MeshConverterTools/MeshToTerrain/Demo/Materials/MeshObject.mesh
+  uploadId: 739444

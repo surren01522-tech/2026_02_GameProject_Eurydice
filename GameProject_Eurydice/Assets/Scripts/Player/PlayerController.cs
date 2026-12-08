@@ -409,6 +409,7 @@ public class PlayerController : MonoBehaviour
         if (inputActions.Player.Jump.IsPressed() && controller.isGrounded)
         {
             verticalVelocity = Mathf.Sqrt(jumpPower * -2f * gravity);
+            animationHandler.Jump();
             PlayPlayerSFX(jumpClip, 1f);
         }
     }

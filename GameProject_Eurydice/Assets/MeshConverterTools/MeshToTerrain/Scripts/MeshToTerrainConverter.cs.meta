@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 65e37e4a8638aac46ae26bc0b50c31ea
+AssetOrigin:
+  serializedVersion: 1
+  productId: 313571
+  packageName: Mesh To Terrain Converter Tool
+  packageVersion: 1.0
+  assetPath: Assets/MeshConverterTools/MeshToTerrain/Scripts/MeshToTerrainConverter.cs
+  uploadId: 739444

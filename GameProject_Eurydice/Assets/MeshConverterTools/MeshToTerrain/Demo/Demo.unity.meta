@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: d049da86d9c3c6143b7e3add89b14070
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 313571
+  packageName: Mesh To Terrain Converter Tool
+  packageVersion: 1.0
+  assetPath: Assets/MeshConverterTools/MeshToTerrain/Demo/Demo.unity
+  uploadId: 739444

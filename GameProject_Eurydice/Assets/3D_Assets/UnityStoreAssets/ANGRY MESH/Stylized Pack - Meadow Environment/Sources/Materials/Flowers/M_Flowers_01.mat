@@ -156,15 +156,17 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _AddPrecomputedVelocity: 1
+    - _AlphaClip: 0
     - _AlphaCutoff: 0.5
     - _BaseAOIntensity: 0.491
-    - _BaseAlbedoBrightness: 1
+    - _BaseAlbedoBrightness: 2.87
     - _BaseAlbedoDesaturation: 0
     - _BaseEmissiveIntensity: 2
     - _BaseEmissiveMaskContrast: 2
     - _BaseMetallicIntensity: 0
     - _BaseNormalIntensity: 1
-    - _BaseOpacityCutoff: 0.3
+    - _BaseOpacityCutoff: 0.783
     - _BaseOpacityIntensity: 1
     - _BaseRoughness: 0
     - _BaseRoughnessIntensity: 1
@@ -180,6 +182,8 @@ Material:
     - _BaseUVScale: 1
     - _BottomColorContrast: 3
     - _BottomColorOffset: 2.53
+    - _BottomDitherContrast: 3
+    - _BottomDitherOffset: 0
     - _BumpScale: 1
     - _BumpScale1: 1
     - _BumpScale2: 1
@@ -195,6 +199,7 @@ Material:
     - _Divide: 1
     - _DstBlend: 0
     - _EnableBottomColor: 1
+    - _EnableBottomDither: 0
     - _EnableDetail: 0
     - _EnableDetail1: 0
     - _EnableSmoothnessAnim: 0
@@ -248,6 +253,7 @@ Material:
     - _WindGrassScale: 0.1
     - _WindGrassSpeed: 1
     - _WindGrassTurbulence: 1
+    - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     - __dirty: 1
     m_Colors:
@@ -265,3 +271,4 @@ Material:
     - _TopColor: {r: 1, g: 1, b: 1, a: 0}
     - _TopLayerAlbedoColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 0.5019608}
   m_BuildTextureStacks: []
+  m_AllowLocking: 1

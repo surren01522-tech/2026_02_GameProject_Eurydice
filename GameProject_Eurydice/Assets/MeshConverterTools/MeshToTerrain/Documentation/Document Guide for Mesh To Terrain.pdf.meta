@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: ddddc40de2c1a6445b43e8c8208495cf
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 313571
+  packageName: Mesh To Terrain Converter Tool
+  packageVersion: 1.0
+  assetPath: Assets/MeshConverterTools/MeshToTerrain/Documentation/Document Guide
+    for Mesh To Terrain.pdf
+  uploadId: 739444

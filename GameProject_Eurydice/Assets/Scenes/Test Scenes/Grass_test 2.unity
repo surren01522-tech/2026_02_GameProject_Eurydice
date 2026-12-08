@@ -198,12 +198,12 @@ MonoBehaviour:
     rotation: 0
     windRotation: 0
     layers:
-    - offset: {x: -0.961154, y: -0.26509988}
+    - offset: {x: -0.961154, y: -0.4528824}
       scale: 1
       intensity: 0.1
       wind: {x: 17.975882, y: 8.767423}
       rotation: 64
-    - offset: {x: -0.40515426, y: -0.45143294}
+    - offset: {x: -0.40515426, y: -0.7894413}
       scale: 2
       intensity: 0.075
       wind: {x: 16.68931, y: 6.7429194}
@@ -331,12 +331,12 @@ MonoBehaviour:
   rotation: 0
   windRotation: 0
   layers:
-  - offset: {x: 0.5472692, y: -0.48418367}
+  - offset: {x: 0.5228897, y: -0.5305051}
     scale: 0.7
     intensity: 0.6
     wind: {x: 7.451944, y: 14.158691}
     rotation: 0
-  - offset: {x: -0.18962851, y: 0.031728227}
+  - offset: {x: -0.24494983, y: 0.022508003}
     scale: 1
     intensity: 0.4
     wind: {x: 11.836726, y: 1.9727893}
@@ -477,12 +477,12 @@ MonoBehaviour:
   rotation: 0
   windRotation: 0
   layers:
-  - offset: {x: 0.16079794, y: 0.26555157}
+  - offset: {x: 0.14374185, y: 0.23019126}
     scale: 0.7
     intensity: 0.6
     wind: {x: 10.426869, y: 21.616669}
     rotation: 0
-  - offset: {x: -0.58322847, y: 0.37583926}
+  - offset: {x: -0.6293858, y: 0.368513}
     scale: 1
     intensity: 0.4
     wind: {x: 19.75271, y: 3.13535}
@@ -1780,12 +1780,12 @@ MonoBehaviour:
     rotation: 0
     windRotation: 0
     layers:
-    - offset: {x: -0.33933145, y: -0.81850284}
+    - offset: {x: -0.13695212, y: -0.20829298}
       scale: 2
       intensity: 0.1
       wind: {x: 7.9642105, y: 13.877007}
       rotation: 0
-    - offset: {x: -0.13117383, y: -0.04798167}
+    - offset: {x: -0.05978704, y: -0.48248726}
       scale: 4
       intensity: 0.075
       wind: {x: 9.628571, y: 7.16175}
@@ -2375,12 +2375,12 @@ MonoBehaviour:
     rotation: 0
     windRotation: 0
     layers:
-    - offset: {x: 0.41102064, y: -0.43949947}
+    - offset: {x: 0.41274232, y: -0.107166946}
       scale: 2
       intensity: 0.1
       wind: {x: 4.977632, y: 8.67313}
       rotation: 30
-    - offset: {x: -0.84897316, y: -0.6504437}
+    - offset: {x: -0.8548126, y: -0.58516437}
       scale: 4
       intensity: 0.075
       wind: {x: 5.616666, y: 4.177687}
@@ -2652,6 +2652,7 @@ MonoBehaviour:
   fullDensityDistance: 35
   grassMeshSubdivision: 1
   textureUpdateThreshold: 10
+  stepEffectTransform: {fileID: 0}
   slopeVerticalTolerance: 0.75
   localSlopeRadius: 35
   maxBufferCount: 1
@@ -3081,12 +3082,12 @@ MonoBehaviour:
   rotation: 0
   windRotation: 0
   layers:
-  - offset: {x: 0.1, y: -0.33489805}
+  - offset: {x: 0.1, y: -0.3630655}
     scale: 1
     intensity: 0.6
     wind: {x: 23.959064, y: 18.054451}
     rotation: 53
-  - offset: {x: 0.22, y: -0.16682062}
+  - offset: {x: 0.22, y: -0.21752182}
     scale: 2
     intensity: 0.4
     wind: {x: 26.079996, y: 6.988115}
@@ -3542,12 +3543,12 @@ MonoBehaviour:
     rotation: 0
     windRotation: 0
     layers:
-    - offset: {x: -0.10933264, y: 0.21809682}
+    - offset: {x: -0.8604469, y: 0.22276233}
       scale: 1
       intensity: 0.1
       wind: {x: 10.672279, y: 10.540516}
       rotation: 315
-    - offset: {x: -0.046983883, y: 0.28659627}
+    - offset: {x: -0.89390576, y: 0.13927475}
       scale: 2
       intensity: 0.075
       wind: {x: 10.979013, y: 4.8436823}

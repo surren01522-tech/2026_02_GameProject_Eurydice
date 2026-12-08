@@ -38,4 +38,9 @@ public class AnimationHandler : MonoBehaviour
         animator.SetFloat(HashX, 0f);
         animator.SetFloat(HashY, 0f);
     }
+
+    public void Jump()
+    {
+        animator.SetTrigger("Jump");
+    }
 }
