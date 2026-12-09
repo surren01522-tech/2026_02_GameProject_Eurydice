@@ -243,6 +243,10 @@ public class SceneEnvironment : MonoBehaviour
             var b = volumes[i];
             if (b.volume == null) continue;
 
+            float targetPriority = isPrimaryZone ? b.originalPriority : b.originalPriority + InactivePriorityOffset;
+            if (!Mathf.Approximately(b.volume.priority, targetPriority))
+                b.volume.priority = targetPriority;
+
             float targetWeight = isPrimaryZone ? b.originalWeight : 0f;
             if (!Mathf.Approximately(b.volume.weight, targetWeight))
                 b.volume.weight = targetWeight;

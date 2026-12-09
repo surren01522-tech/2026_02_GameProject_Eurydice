@@ -16,10 +16,10 @@ MonoBehaviour:
   displayName: Chapter 1
   sceneNames:
   - Chapter_1
-  worldCenter: {x: -2376.8574, y: 280.65814}
-  worldSize: {x: 969.0127, y: 1076.0048}
+  worldCenter: {x: -2343.972, y: 280.65814}
+  worldSize: {x: 1034.7837, y: 1076.0048}
   bakeCameraY: 150
-  bakeDepth: 200
+  bakeDepth: 400
   revealRadius: 60
   innerRevealPercent: 0.6
   fogPixelsPerMeter: 1.5
@@ -27,8 +27,8 @@ MonoBehaviour:
   maxFogResolution: 512
   tiles:
   - tileId: main
-    worldCenter: {x: -2376.8574, y: 280.65814}
-    worldSize: {x: 969.0127, y: 1076.0048}
+    worldCenter: {x: -2343.972, y: 280.65814}
+    worldSize: {x: 1034.7837, y: 1076.0048}
     mapTexture: {fileID: 2800000, guid: 9bfea60a71d348f40a4fd44bdba442b3, type: 3}
     uvRect:
       serializedVersion: 2

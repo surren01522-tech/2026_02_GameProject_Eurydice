@@ -5753,33 +5753,33 @@ MonoBehaviour:
   ambientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   ambientIntensity: 1
   bakedAmbientSH:
-  - 0.17858058
-  - -0.0057126535
-  - -0.0104275495
-  - 0.008723565
-  - 0.006866459
-  - -0.008207543
-  - 0.008738735
-  - -0.008856691
-  - 0.024645727
-  - 0.22360773
-  - 0.041562
-  - -0.016404241
-  - 0.013724139
-  - 0.010988532
-  - -0.013134617
-  - 0.012068141
-  - -0.012938801
-  - 0.03390635
-  - 0.30556914
-  - 0.12880632
-  - -0.028328955
-  - 0.023696888
-  - 0.019783266
-  - -0.023648877
-  - 0.014373038
-  - -0.018838136
-  - 0.039759945
+  - 0.1775783
+  - -0.0057061347
+  - 0.00901648
+  - 0.009016717
+  - 0.0071026636
+  - 0.007102469
+  - 0.008070439
+  - 0.007313577
+  - 0.024211362
+  - 0.22232299
+  - 0.041703034
+  - 0.014187865
+  - 0.014188446
+  - 0.011371258
+  - 0.011370815
+  - 0.011095427
+  - 0.010692282
+  - 0.033286065
+  - 0.30451882
+  - 0.12951598
+  - 0.024517171
+  - 0.024519905
+  - 0.020495966
+  - 0.020494483
+  - 0.012957206
+  - 0.015591642
+  - 0.038871136
   subtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   defaultReflectionMode: 0
   customReflectionTexture: {fileID: 0}
@@ -6694,6 +6694,7 @@ MonoBehaviour:
   targetPortalId: Portal_Ch0
   targetSceneName: Chapter_0
   linkedPortal: {fileID: 0}
+  loadSingleSceneOnEnter: 0
   startOpen: 0
   closeAfterPassThrough: 0
   useDistancePin: 0
@@ -6790,7 +6791,9 @@ MonoBehaviour:
   closeSound: {fileID: 0}
   teleportSound: {fileID: 0}
   editorPreviewProgress: 1
+  conditionMode: 0
   requiredSocketIds: []
+  requiredPuzzleIds: []
   socketActivationDelay: 0.25
   onPortalOpened:
     m_PersistentCalls:

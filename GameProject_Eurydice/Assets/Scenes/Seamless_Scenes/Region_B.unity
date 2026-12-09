@@ -704,6 +704,7 @@ Material:
     - _NoiseScale: 4
     - _NoiseStrength: 0.14
     - _OpenProgress: 1
+    - _PolyCount: 0
     - _QueueControl: 1
     - _QueueOffset: 0
     - _RimWidth: 0.07
@@ -715,6 +716,24 @@ Material:
     m_Colors:
     - _FallbackColor: {r: 0.11999995, g: 0.23999995, b: 0.37999994, a: 1}
     - _InnerGlowColor: {r: 0.15, g: 0.55, b: 1.2, a: 1}
+    - _PolyMetrics: {r: 0, g: 0, b: 1, a: 0}
+    - _PolyPair0: {r: 0, g: 0, b: 0, a: 0}
+    - _PolyPair1: {r: 0, g: 0, b: 0, a: 0}
+    - _PolyPair10: {r: 0, g: 0, b: 0, a: 0}
+    - _PolyPair11: {r: 0, g: 0, b: 0, a: 0}
+    - _PolyPair12: {r: 0, g: 0, b: 0, a: 0}
+    - _PolyPair13: {r: 0, g: 0, b: 0, a: 0}
+    - _PolyPair14: {r: 0, g: 0, b: 0, a: 0}
+    - _PolyPair15: {r: 0, g: 0, b: 0, a: 0}
+    - _PolyPair2: {r: 0, g: 0, b: 0, a: 0}
+    - _PolyPair3: {r: 0, g: 0, b: 0, a: 0}
+    - _PolyPair4: {r: 0, g: 0, b: 0, a: 0}
+    - _PolyPair5: {r: 0, g: 0, b: 0, a: 0}
+    - _PolyPair6: {r: 0, g: 0, b: 0, a: 0}
+    - _PolyPair7: {r: 0, g: 0, b: 0, a: 0}
+    - _PolyPair8: {r: 0, g: 0, b: 0, a: 0}
+    - _PolyPair9: {r: 0, g: 0, b: 0, a: 0}
+    - _PolySpace: {r: 0, g: 0, b: 2.2, a: 3}
     - _RimColor: {r: 0.35, g: 1.7, b: 2.4, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
@@ -998,10 +1017,27 @@ MonoBehaviour:
   targetPortalId: 
   targetSceneName: 
   linkedPortal: {fileID: 0}
+  loadSingleSceneOnEnter: 0
   startOpen: 0
+  closeAfterPassThrough: 0
+  useDistancePin: 0
+  pinDistance: 30
+  unpinDistance: 42
+  requireCameraSight: 1
+  pinViewAngle: 80
+  sightUnpinDelay: 2
   syncStateWithLinked: 0
   mirrorForwardDirection: 0
   portalRenderer: {fileID: 164717253}
+  portalShader: {fileID: 4800000, guid: 3e12843b6172437a97b72a09065ff2fd, type: 3}
+  shapeMode: 0
+  customCurveSmoothness: 0.85
+  customShapePoints: []
+  evaluatedShapePoints: []
+  polySpaceCenter: {x: 0, y: 0}
+  polySpaceSize: {x: 2.2, y: 3}
+  polyInteriorCenter: {x: 0, y: 0}
+  polyMaxInradius: 1
   openDuration: 1.2
   closeDuration: 0.6
   openCurve:
@@ -1060,7 +1096,9 @@ MonoBehaviour:
   closeSound: {fileID: 0}
   teleportSound: {fileID: 0}
   editorPreviewProgress: 1
+  conditionMode: 0
   requiredSocketIds: []
+  requiredPuzzleIds: []
   socketActivationDelay: 0.25
   onPortalOpened:
     m_PersistentCalls:
@@ -1073,6 +1111,9 @@ MonoBehaviour:
       m_Calls: []
   renderTextureScale: 0.85
   maxRenderDistance: 60
+  shadowRenderDistance: 50
+  farThrottleDistance: 20
+  farRenderInterval: 2
   cullingMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -1715,9 +1756,105 @@ Transform:
   - {fileID: 1869579973}
   m_Father: {fileID: 613888500}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2142702586
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2142702588}
+  - component: {fileID: 2142702587}
+  m_Layer: 0
+  m_Name: SceneEnvironment
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2142702587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2142702586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4434c176da790f4419c46526e9f11a77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneEnvironment
+  skyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  ambientMode: 0
+  ambientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  ambientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+  ambientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  ambientIntensity: 1
+  bakedAmbientSH:
+  - 0.12731749
+  - 0.01357105
+  - -0.010268662
+  - 0.0000016507524
+  - 0.0000007895586
+  - -0.0015954738
+  - 0.013240391
+  - -0.000010020625
+  - 0.01943598
+  - 0.13414757
+  - 0.0475531
+  - -0.017988045
+  - 0.000003290644
+  - 0.0000015886931
+  - -0.0033649672
+  - 0.015419357
+  - -0.0000117163545
+  - 0.021509193
+  - 0.1210787
+  - 0.077498466
+  - -0.025563039
+  - 0.000006000433
+  - 0.0000029706107
+  - -0.0070140045
+  - 0.013110362
+  - -0.000008570518
+  - 0.0149047095
+  subtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  defaultReflectionMode: 0
+  customReflectionTexture: {fileID: 0}
+  reflectionIntensity: 1
+  reflectionBounces: 1
+  fogEnabled: 0
+  fogMode: 3
+  fogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  fogDensity: 0.01
+  fogStartDistance: 0
+  fogEndDistance: 300
+  directionalLights: []
+  volumes: []
+  isCaptured: 1
+  bgmClip: {fileID: 0}
+  ambienceClip: {fileID: 0}
+  audioFadeDuration: 1.5
+--- !u!4 &2142702588
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2142702586}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 613888500}
   - {fileID: 1627388974}
+  - {fileID: 2142702588}

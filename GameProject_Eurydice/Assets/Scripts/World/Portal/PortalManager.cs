@@ -91,9 +91,12 @@ public static class PortalManager
 
         EnsureRunner();
 
-        var svc = Resources.Load<ShaderVariantCollection>("PortalShaderVariants");
-        if (svc != null && !svc.isWarmedUp)
-            svc.WarmUp();
+        var svcs = Resources.LoadAll<ShaderVariantCollection>("");
+        for (int i = 0; i < svcs.Length; i++)
+        {
+            if (svcs[i] != null && !svcs[i].isWarmedUp)
+                svcs[i].WarmUp();
+        }
 
         if (trackedPlayer == null)
             trackedPlayer = Object.FindFirstObjectByType<PlayerController>();
@@ -343,7 +346,8 @@ public static class PortalManager
             bool isSplitEntry = updateProximity && PortalCameraController.IsSplitActive && PortalCameraController.SplitEntry == p;
             if (updateProximity)
             {
-                float rawT = p.EvaluateCameraProximity(cam.transform, isSplitEntry);
+                bool inCooldown = !isSplitEntry && (Time.time - p.LastTeleportTime < p.TeleportCooldown);
+                float rawT = inCooldown ? 0f : p.EvaluateCameraProximity(cam.transform, isSplitEntry);
                 p.SetProximityFlatten(Mathf.SmoothStep(0f, 1f, rawT));
                 if (rawT > bestRawT)
                 {

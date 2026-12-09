@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEditor;
 using System.IO;
 
+#if UnityEditor
 namespace MeshConverterTools 
 {
     /// <summary>
@@ -705,3 +706,4 @@ namespace MeshConverterTools
         }
     }
 }
+#endif

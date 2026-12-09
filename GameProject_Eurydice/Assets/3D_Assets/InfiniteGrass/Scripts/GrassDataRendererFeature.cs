@@ -22,6 +22,12 @@ public class GrassDataRendererFeature : ScriptableRendererFeature
             ActivePasses[i]?.MarkRenderersDirty();
     }
 
+    public static void Prewarm(float maxBufferCount = 1f)
+    {
+        for (int i = 0; i < ActivePasses.Count; i++)
+            ActivePasses[i]?.Prewarm(maxBufferCount);
+    }
+
     public override void Create()
     {
         DisposePass();
@@ -109,9 +115,11 @@ public class GrassDataRendererFeature : ScriptableRendererFeature
         private readonly List<ModifierEntry> colorModifiers = new List<ModifierEntry>(16);
         private readonly List<ModifierEntry> slopeModifiers = new List<ModifierEntry>(16);
         private readonly List<Material> tempMaterials = new List<Material>(8);
+        private readonly List<Renderer> tempRenderers = new List<Renderer>(64);
         private readonly Plane[] tempPlanes = new Plane[6];
 
         private bool renderersDirty = true;
+        private int lastScannedSceneHandle = -1;
         private float lastEditorRefreshTime = -10f;
 
         private bool hasStaticCache;
@@ -140,6 +148,12 @@ public class GrassDataRendererFeature : ScriptableRendererFeature
         }
 
         public void MarkRenderersDirty() => renderersDirty = true;
+
+        public void Prewarm(float maxBufferCount)
+        {
+            EnsureRTHandles();
+            EnsureComputeBuffers(maxBufferCount);
+        }
 
         private void EnsureRTHandles()
         {
@@ -208,15 +222,17 @@ public class GrassDataRendererFeature : ScriptableRendererFeature
             }
         }
 
-        private bool RefreshSceneRenderersIfNeeded()
+        private bool RefreshSceneRenderersIfNeeded(Scene targetScene)
         {
             if (!Application.isPlaying && Time.realtimeSinceStartup - lastEditorRefreshTime > 0.5f)
                 renderersDirty = true;
 
-            if (!renderersDirty)
+            int sceneHandle = targetScene.IsValid() ? targetScene.handle : -1;
+            if (!renderersDirty && lastScannedSceneHandle == sceneHandle)
                 return false;
 
             renderersDirty = false;
+            lastScannedSceneHandle = sceneHandle;
             lastEditorRefreshTime = Time.realtimeSinceStartup;
 
             heightRenderers.Clear();
@@ -224,34 +240,48 @@ public class GrassDataRendererFeature : ScriptableRendererFeature
             colorModifiers.Clear();
             slopeModifiers.Clear();
 
-            Renderer[] allRenderers = Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None);
-            for (int i = 0; i < allRenderers.Length; i++)
+            if (!targetScene.IsValid() || !targetScene.isLoaded)
+                return true;
+
+            GameObject[] roots = targetScene.GetRootGameObjects();
+            for (int rootIdx = 0; rootIdx < roots.Length; rootIdx++)
             {
-                Renderer r = allRenderers[i];
-                if (r == null || !r.gameObject.activeInHierarchy)
+                GameObject root = roots[rootIdx];
+                if (root == null || !root.activeInHierarchy)
                     continue;
 
-                if ((heightMapLayer.value & (1 << r.gameObject.layer)) != 0)
-                    heightRenderers.Add(r);
+                tempRenderers.Clear();
+                root.GetComponentsInChildren(false, tempRenderers);
 
-                tempMaterials.Clear();
-                r.GetSharedMaterials(tempMaterials);
-                for (int s = 0; s < tempMaterials.Count; s++)
+                for (int i = 0; i < tempRenderers.Count; i++)
                 {
-                    Material mat = tempMaterials[s];
-                    if (mat == null)
+                    Renderer r = tempRenderers[i];
+                    if (r == null || !r.gameObject.activeInHierarchy)
                         continue;
 
-                    string tag = mat.GetTag("LightMode", false);
-                    if (tag == "GrassMask")
-                        maskModifiers.Add(new ModifierEntry { renderer = r, material = mat, submeshIndex = s });
-                    else if (tag == "GrassColor")
-                        colorModifiers.Add(new ModifierEntry { renderer = r, material = mat, submeshIndex = s });
-                    else if (tag == "GrassSlope")
-                        slopeModifiers.Add(new ModifierEntry { renderer = r, material = mat, submeshIndex = s });
+                    if ((heightMapLayer.value & (1 << r.gameObject.layer)) != 0)
+                        heightRenderers.Add(r);
+
+                    tempMaterials.Clear();
+                    r.GetSharedMaterials(tempMaterials);
+                    for (int s = 0; s < tempMaterials.Count; s++)
+                    {
+                        Material mat = tempMaterials[s];
+                        if (mat == null)
+                            continue;
+
+                        string tag = mat.GetTag("LightMode", false);
+                        if (tag == "GrassMask")
+                            maskModifiers.Add(new ModifierEntry { renderer = r, material = mat, submeshIndex = s });
+                        else if (tag == "GrassColor")
+                            colorModifiers.Add(new ModifierEntry { renderer = r, material = mat, submeshIndex = s });
+                        else if (tag == "GrassSlope")
+                            slopeModifiers.Add(new ModifierEntry { renderer = r, material = mat, submeshIndex = s });
+                    }
                 }
             }
 
+            tempRenderers.Clear();
             return true;
         }
 
@@ -405,7 +435,7 @@ public class GrassDataRendererFeature : ScriptableRendererFeature
             EnsureRTHandles();
             EnsureComputeBuffers(grass.maxBufferCount);
 
-            bool refreshed = RefreshSceneRenderersIfNeeded();
+            bool refreshed = RefreshSceneRenderersIfNeeded(grass.gameObject.scene);
 
             float spacing = grass.spacing;
             float fullDensityDistance = grass.fullDensityDistance;

@@ -267,16 +267,27 @@ public static class SceneEnvironmentManager
         if (targetS.IsValid() && targetS.isLoaded && SceneManager.GetActiveScene() != targetS)
             SceneManager.SetActiveScene(targetS);
 
+        SceneEnvironment primaryEnv = null;
         foreach (var kvp in Environments)
         {
             var env = kvp.Value;
             if (env == null) continue;
 
-            bool isPrimary = kvp.Key == toScene;
-            env.SetVolumeRole(isPrimary);
-            env.ApplyLights(isPrimary);
-            if (isPrimary)
-                env.ApplyRenderSettings();
+            if (kvp.Key == toScene)
+            {
+                primaryEnv = env;
+                continue;
+            }
+
+            env.SetVolumeRole(false);
+            env.ApplyLights(false);
+        }
+
+        if (primaryEnv != null)
+        {
+            primaryEnv.SetVolumeRole(true);
+            primaryEnv.ApplyLights(true);
+            primaryEnv.ApplyRenderSettings();
         }
 
         if (saveScene)

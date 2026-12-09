@@ -18,8 +18,8 @@ CustomRenderTexture:
   m_MipCount: -1
   m_DepthStencilFormat: 94
   m_ColorFormat: 4
-  m_MipMap: 1
-  m_GenerateMips: 1
+  m_MipMap: 0
+  m_GenerateMips: 0
   m_SRGB: 1
   m_UseDynamicScale: 0
   m_UseDynamicScaleExplicit: 0
@@ -50,5 +50,5 @@ CustomRenderTexture:
   m_UpdatePeriod: 0
   m_ShaderPass: 0
   m_CubemapFaceMask: 4294967295
-  m_DoubleBuffered: 0
+  m_DoubleBuffered: 1
   m_WrapUpdateZones: 0

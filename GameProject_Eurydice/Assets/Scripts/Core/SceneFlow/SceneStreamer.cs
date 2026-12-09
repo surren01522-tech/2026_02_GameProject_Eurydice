@@ -135,6 +135,7 @@ public class SceneStreamer : MonoBehaviour
         }
 
         PortalManager.Prewarm();
+        GrassDataRendererFeature.Prewarm();
         Application.backgroundLoadingPriority = streamingLoadPriority;
 
         Physics.SyncTransforms();
