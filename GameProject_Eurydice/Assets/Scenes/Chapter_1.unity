@@ -363,12 +363,12 @@ MonoBehaviour:
     rotation: 0
     windRotation: 0
     layers:
-    - offset: {x: -0.961154, y: -0.84544146}
+    - offset: {x: -0.961154, y: -0.049195744}
       scale: 1
       intensity: 0.1
       wind: {x: 17.975882, y: 8.767423}
       rotation: 64
-    - offset: {x: -0.40515426, y: -0.4960274}
+    - offset: {x: -0.40515426, y: -0.8627846}
       scale: 2
       intensity: 0.075
       wind: {x: 16.68931, y: 6.7429194}
@@ -496,12 +496,12 @@ MonoBehaviour:
   rotation: 0
   windRotation: 0
   layers:
-  - offset: {x: -0.072108954, y: -0.2609779}
+  - offset: {x: -0.09856226, y: -0.31124073}
     scale: 0.7
     intensity: 0.6
     wind: {x: 7.451944, y: 14.158691}
     rotation: 0
-  - offset: {x: -0.67171055, y: -0.71532303}
+  - offset: {x: -0.73173654, y: -0.7253281}
     scale: 1
     intensity: 0.4
     wind: {x: 11.836726, y: 1.9727893}
@@ -642,12 +642,12 @@ MonoBehaviour:
   rotation: 0
   windRotation: 0
   layers:
-  - offset: {x: -0.07096085, y: -0.43440574}
+  - offset: {x: -0.089467846, y: -0.47277367}
     scale: 0.7
     intensity: 0.6
     wind: {x: 10.426869, y: 21.616669}
     rotation: 0
-  - offset: {x: -0.3292703, y: -0.012405622}
+  - offset: {x: -0.3793554, y: -0.020355627}
     scale: 1
     intensity: 0.4
     wind: {x: 19.75271, y: 3.13535}
@@ -4406,12 +4406,12 @@ MonoBehaviour:
     rotation: 0
     windRotation: 0
     layers:
-    - offset: {x: -0.4306758, y: -0.08324202}
+    - offset: {x: -0.2961348, y: -0.591238}
       scale: 2
       intensity: 0.1
       wind: {x: 7.9642105, y: 13.877007}
       rotation: 0
-    - offset: {x: -0.46397322, y: -0.78328544}
+    - offset: {x: -0.55661976, y: -0.339801}
       scale: 4
       intensity: 0.075
       wind: {x: 9.628571, y: 7.16175}
@@ -5705,7 +5705,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 562.1
+      value: 551.8
       objectReference: {fileID: 0}
     - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
       propertyPath: m_LocalPosition.y
@@ -5821,12 +5821,12 @@ MonoBehaviour:
     rotation: 0
     windRotation: 0
     layers:
-    - offset: {x: 0.7374903, y: -0.9468588}
+    - offset: {x: 0.7393586, y: -0.67131394}
       scale: 2
       intensity: 0.1
       wind: {x: 4.977632, y: 8.67313}
       rotation: 30
-    - offset: {x: -0.95579714, y: -0.7579201}
+    - offset: {x: -0.96213615, y: -0.7721415}
       scale: 4
       intensity: 0.075
       wind: {x: 5.616666, y: 4.177687}
@@ -6706,7 +6706,7 @@ MonoBehaviour:
   version: 2
   globalVolume: 0
   mode: 1
-  size: {x: 1037.7832, y: 296.35873, z: 1079.0048}
+  size: {x: 1037.7837, y: 296.35876, z: 1079.0048}
   overrideRendererFilters: 0
   minRendererVolumeSize: 0.1
   objectLayerMask:
@@ -6744,7 +6744,7 @@ Transform:
   m_GameObject: {fileID: 1297280152}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2343.9722, y: 49.515633, z: 280.65814}
+  m_LocalPosition: {x: -2343.972, y: 49.515648, z: 280.65814}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7228,12 +7228,12 @@ MonoBehaviour:
   rotation: 0
   windRotation: 0
   layers:
-  - offset: {x: 0.1, y: -0.6719631}
+  - offset: {x: 0.1, y: -0.7025265}
     scale: 1
     intensity: 0.6
     wind: {x: 23.959064, y: 18.054451}
     rotation: 53
-  - offset: {x: 0.22, y: -0.77349114}
+  - offset: {x: 0.22, y: -0.8285031}
     scale: 2
     intensity: 0.4
     wind: {x: 26.079996, y: 6.988115}
@@ -7275,7 +7275,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 576.78107
+      value: 569.7
       objectReference: {fileID: 0}
     - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7283,7 +7283,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 192.67903
+      value: 200.7
       objectReference: {fileID: 0}
     - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
       propertyPath: m_LocalRotation.w
@@ -7617,6 +7617,7 @@ Transform:
   - {fileID: 662926816}
   - {fileID: 271134007}
   - {fileID: 1304380057}
+  - {fileID: 1719272948}
   - {fileID: 403175217}
   - {fileID: 861966274}
   - {fileID: 1243802943}
@@ -8114,6 +8115,92 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4459997750039473205, guid: f28f402c5d0b0d442966216cc1135ab2, type: 3}
+--- !u!1001 &1719272947
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1580163327}
+    m_Modifications:
+    - target: {fileID: 6405665152814685094, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
+      propertyPath: m_Name
+      value: Cloud 02 (Big) (20)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6405665152814685094, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
+      propertyPath: m_RootOrder
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 17.652
+      objectReference: {fileID: 0}
+    - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 12.231602
+      objectReference: {fileID: 0}
+    - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 17.652
+      objectReference: {fileID: 0}
+    - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 648.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 30.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 292
+      objectReference: {fileID: 0}
+    - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6868425
+      objectReference: {fileID: 0}
+    - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7268063
+      objectReference: {fileID: 0}
+    - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -626.761
+      objectReference: {fileID: 0}
+    - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
+--- !u!4 &1719272948 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
+  m_PrefabInstance: {fileID: 1719272947}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1744196474 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8124639754984185698, guid: f1d58fe5cce75824abc7a4724afa35e3, type: 3}
@@ -8445,12 +8532,12 @@ MonoBehaviour:
     rotation: 0
     windRotation: 0
     layers:
-    - offset: {x: -0.42782128, y: 0.10212467}
+    - offset: {x: -0.24282022, y: 0.107187405}
       scale: 1
       intensity: 0.1
       wind: {x: 10.672279, y: 10.540516}
       rotation: 315
-    - offset: {x: -0.5187931, y: 0.8491701}
+    - offset: {x: -0.4377477, y: 0.7743721}
       scale: 2
       intensity: 0.075
       wind: {x: 10.979013, y: 4.8436823}
